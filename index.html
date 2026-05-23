@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Priyanshi ❤️</title>
+
+<!-- FAST FONT LOADING -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Pacifico&family=Caveat:wght@700&family=Satisfy&family=Quicksand:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+    background:black;
+    color:white;
+}
+
+/* ================= LOCK SCREEN ================= */
+
+#lockScreen{
+    height:100vh;
+    width:100%;
+    background:
+    linear-gradient(rgba(0,0,0,0.82),rgba(25,0,12,0.92)),
+    url('grid.jpg');
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    position:fixed;
+    inset:0;
+    z-index:999;
+}
+
+#lockScreen::before{
+    content:'';
+    position:absolute;
+    inset:0;
+
+    background:
+    linear-gradient(rgba(255,120,180,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,120,180,0.08) 1px, transparent 1px);
+
+    background-size:35px 35px;
+}
+
+.lock-box{
+    position:relative;
+    z-index:2;
+
+    width:350px;
+
+    padding:34px;
+
+    border-radius:34px;
+
+    background:rgba(255,255,255,0.06);
+
+    border:1px solid rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(14px);
+
+    text-align:center;
+
+    box-shadow:0 0 45px rgba(255,105,180,0.18);
+}
+
+.lock-title{
+    font-size:2.8rem;
+
+    font-family:'Great Vibes',cursive;
+
+    color:#ffd8ea;
+
+    margin-bottom:10px;
+
+    letter-spacing:1px;
+
+    text-shadow:0 0 18px rgba(255,120,180,0.6);
+}
+
+.lock-sub{
+    color:#ffd1e3;
+
+    font-size:1.05rem;
+
+    margin-bottom:28px;
+
+    font-family:'Quicksand',sans-serif;
+
+    font-weight:600;
+}
+
+.pin{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    margin-bottom:25px;
+}
+
+.dot{
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    border:2px solid #ffb6d2;
+    transition:0.3s;
+}
+
+.dot.fill{
+    background:#ff78aa;
+    box-shadow:0 0 15px #ff78aa;
+}
+
+.keypad{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+}
+
+.key{
+    height:68px;
+
+    border:none;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,0.08);
+
+    color:white;
+
+    font-size:1.2rem;
+
+    cursor:pointer;
+
+    transition:0.25s;
+
+    font-family:'Quicksand',sans-serif;
+
+    font-weight:700;
+}
+
+.key:hover{
+    background:#ff78aa;
+    transform:scale(1.05);
+}
+
+.key:active{
+    transform:scale(0.94);
+}
+
+/* ================= WRONG POPUP ================= */
+
+#wrong{
+    position:fixed;
+
+    top:25px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    background:linear-gradient(135deg,#ff5f9e,#ff8fc2);
+
+    padding:18px 36px;
+
+    border-radius:40px;
+
+    font-size:1.6rem;
+
+    font-family:'Satisfy',cursive;
+
+    color:white;
+
+    box-shadow:
+    0 0 25px rgba(255,105,180,0.55),
+    0 0 50px rgba(255,105,180,0.25);
+
+    opacity:0;
+
+    transition:0.4s;
+
+    z-index:99999;
+
+    border:2px solid rgba(255,255,255,0.18);
+}
+
+#wrong.show{
+    opacity:1;
+    top:45px;
+}
+
+.shake{
+    animation:shake 0.35s linear;
+}
+
+@keyframes shake{
+    0%{transform:translateX(0);}
+    25%{transform:translateX(-8px);}
+    50%{transform:translateX(8px);}
+    75%{transform:translateX(-8px);}
+    100%{transform:translateX(0);}
+}
+
+/* ================= MAIN PAGE ================= */
+
+#mainPage{
+    display:none;
+
+    min-height:100vh;
+
+    padding:60px 20px;
+
+    position:relative;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.82),rgba(25,0,12,0.92)),
+    url('grid.jpg');
+
+    background-size:cover;
+    background-position:center;
+}
+
+#mainPage::before{
+    content:'';
+    position:absolute;
+    inset:0;
+
+    background:
+    linear-gradient(rgba(255,120,180,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,120,180,0.06) 1px, transparent 1px);
+
+    background-size:35px 35px;
+}
+
+.container{
+    max-width:950px;
+    margin:auto;
+    position:relative;
+    z-index:2;
+}
+
+/* TOP GRID */
+
+.top-grid{
+    width:100%;
+    height:320px;
+
+    border-radius:35px;
+
+    margin-bottom:35px;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.35),rgba(0,0,0,0.45)),
+    url('grid.jpg');
+
+    background-size:cover;
+    background-position:center;
+
+    border:1px solid rgba(255,255,255,0.12);
+
+    box-shadow:0 0 35px rgba(255,105,180,0.15);
+}
+
+.title{
+    text-align:center;
+
+    font-family:'Pacifico',cursive;
+
+    font-size:3.2rem;
+
+    color:#ffd4e8;
+
+    margin-bottom:45px;
+
+    text-shadow:0 0 20px rgba(255,105,180,0.6);
+}
+
+/* ================= NOTE BOXES ================= */
+
+.note-box{
+    position:relative;
+
+    overflow:hidden;
+
+    background:rgba(255,255,255,0.06);
+
+    border:1px solid rgba(255,255,255,0.12);
+
+    border-radius:30px;
+
+    padding:30px;
+
+    margin-bottom:30px;
+
+    backdrop-filter:blur(12px);
+
+    animation:fadeUp 1s ease forwards;
+
+    opacity:0;
+}
+
+.note-box::before{
+    content:'';
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+    linear-gradient(rgba(255,255,255,0.08),rgba(255,255,255,0.08)),
+    url('grid.jpg');
+
+    background-size:cover;
+    background-position:center;
+
+    opacity:0.18;
+
+    z-index:-1;
+}
+
+.note-box:nth-child(3){animation-delay:0.2s;}
+.note-box:nth-child(4){animation-delay:0.5s;}
+.note-box:nth-child(5){animation-delay:0.8s;}
+.note-box:nth-child(6){animation-delay:1.1s;}
+.note-box:nth-child(7){animation-delay:1.4s;}
+
+@keyframes fadeUp{
+    from{
+        transform:translateY(35px);
+        opacity:0;
+    }
+
+    to{
+        transform:translateY(0);
+        opacity:1;
+    }
+}
+
+.note-box h2{
+    color:#ffd3e5;
+
+    margin-bottom:16px;
+
+    font-size:2rem;
+
+    font-family:'Satisfy',cursive;
+
+    letter-spacing:0.5px;
+
+    text-shadow:0 0 12px rgba(255,105,180,0.35);
+}
+
+.note-box p{
+    line-height:2;
+
+    color:#fff5fa;
+
+    font-size:1.08rem;
+
+    font-family:'Quicksand',sans-serif;
+
+    font-weight:500;
+}
+
+/* FOOD BOX */
+
+.food-box{
+    width:fit-content;
+
+    margin:auto;
+
+    margin-top:20px;
+
+    margin-bottom:10px;
+
+    padding:18px 34px;
+
+    border-radius:24px;
+
+    background:rgba(255,255,255,0.06);
+
+    border:1px solid rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(12px);
+
+    box-shadow:0 0 20px rgba(255,105,180,0.12);
+}
+
+.food{
+    font-family:'Satisfy',cursive;
+
+    font-size:2.4rem;
+
+    color:#ffd8ea;
+
+    text-align:center;
+
+    line-height:1.2;
+}
+
+/* PHOTO SECTION */
+
+.photo-section{
+    margin-top:60px;
+    text-align:center;
+}
+
+.photo-section h1{
+    font-family:'Great Vibes',cursive;
+
+    color:#ffd8ea;
+
+    margin-bottom:24px;
+
+    font-size:3.3rem;
+
+    text-shadow:0 0 20px rgba(255,105,180,0.4);
+}
+
+.photo{
+    width:320px;
+
+    max-width:90%;
+
+    border-radius:32px;
+
+    border:3px solid rgba(255,255,255,0.16);
+
+    box-shadow:0 0 35px rgba(255,105,180,0.22);
+
+    transition:0.35s;
+}
+
+.photo:hover{
+    transform:scale(1.03);
+}
+
+.couple{
+    margin-top:75px;
+}
+
+/* FOOTER */
+
+.footer-line{
+    margin-top:45px;
+
+    text-align:center;
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:3rem;
+
+    color:#ffd9ea;
+
+    text-shadow:0 0 18px rgba(255,105,180,0.35);
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    .lock-box{
+        width:90%;
+    }
+
+    .title{
+        font-size:2.3rem;
+    }
+
+    .photo-section h1{
+        font-size:2.4rem;
+    }
+
+    .footer-line{
+        font-size:2.2rem;
+    }
+
+    .note-box h2{
+        font-size:1.7rem;
+    }
+
+    .top-grid{
+        height:220px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="wrong">Wrong 😭</div>
+
+<!-- LOCK SCREEN -->
+
+<div id="lockScreen">
+
+    <div class="lock-box" id="lockBox">
+
+        <div class="lock-title">
+            Enter Passcode
+        </div>
+
+        <div class="lock-sub">
+            maybe she knows it ✨
+        </div>
+
+        <div class="pin">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+
+        <div class="keypad">
+
+            <button class="key">1</button>
+            <button class="key">2</button>
+            <button class="key">3</button>
+
+            <button class="key">4</button>
+            <button class="key">5</button>
+            <button class="key">6</button>
+
+            <button class="key">7</button>
+            <button class="key">8</button>
+            <button class="key">9</button>
+
+            <button class="key">❤️</button>
+            <button class="key">0</button>
+            <button class="key">⌫</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MAIN PAGE -->
+
+<div id="mainPage">
+
+    <div class="container">
+
+        <!-- TOP GRID -->
+        <div class="top-grid"></div>
+
+        <div class="title">
+            Happiesttt Birthday Priyanshiiii ❤️🎂
+        </div>
+
+        <div class="note-box">
+
+            <h2>✨ The Prettiest Smile Everrr</h2>
+
+            <p>
+                Sabse pehle toh thank you sirf exist karne ke liye 😭✨
+                Pata hai tum un logon mein se ho jo bina kuch special kiye bhi kisi ka mood acha kar dete hain.
+                Aur tumhari smile genuinely bahut sukoon deti hai 😊
+            </p>
+
+        </div>
+
+        <div class="note-box">
+
+            <h2>🌸 Bas Hamesha Khush Rehna</h2>
+
+            <p>
+                Main bas dil se pray karta hoon ki iss saal tumhari life mein itni happiness aaye
+                ki tumhe kabhi kisi cheez ke liye sad feel hi na ho.
+                Jo bhi dreams hain na tumhare sab pure ho ✨
+                Tum hamesha haste hue, glow karte hue aur apne favourite logon ke saath khush raho ❤️
+            </p>
+
+        </div>
+
+        <div class="note-box">
+
+            <h2>🤍 One Honest Thing</h2>
+
+            <p>
+                Aur haan ek baat jo shayad tum already jaanti ho...
+                Maine tumhe hamesha from the bottom of my heart pasand kiya hai.
+                Shayad maine bahut mistakes ki hongi,
+                and isiliye tumne mujhe itni baar mana kiya...
+                but meri feelings kabhi fake nahi thi.
+            </p>
+
+        </div>
+
+        <div class="note-box">
+
+            <h2>
+                🫶 Future
+                <span style="font-size:0.9rem; color:#ffbdd7;">
+                    (ignore bhi kar sakti ho)
+                </span>
+            </h2>
+
+            <p>
+                Mujhe abhi koi childish relationship ya timepass nahi chahiye.
+                Bas itna chahta hoon ki sirf ek haan...
+                no dating and all for now,
+                then future mein tum saath mei ho ✨
+                Baaki jo bhi decision hoga,
+                main honestly respect karunga 🤞
+            </p>
+
+        </div>
+
+        <div class="note-box">
+
+            <h2>🎉 YOUR DAYYYYY</h2>
+
+            <p>
+                Toh aaj ke din bas smile karo,
+                cake khao,
+                photos click karo,
+                enjoy karo poora din 😭❤️
+                and raat mei thodi share bhi kar dena 🥹
+            </p>
+
+        </div>
+
+        <!-- FOOD -->
+
+        <div class="food-box">
+
+            <div class="food">
+                khaya piya karo 😭❤️
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <div class="footer-line">
+            Happy Birthday to the most specialesttt gurlll everrr 🧸❤️✨
+        </div>
+
+        <!-- SOLO PHOTO -->
+
+        <div class="photo-section">
+
+            <h1>
+                Can I keep you forever?😭
+            </h1>
+
+            <img src="solo.jpg" class="photo">
+
+        </div>
+
+        <!-- COUPLE PHOTO -->
+
+        <div class="photo-section couple">
+
+            <h1>
+                Can we stay like this always? ❤️
+            </h1>
+
+            <img src="couple.jpg" class="photo">
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SONG -->
+
+<audio id="song" preload="auto">
+    <source src="until-i-found-you.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+let entered = "";
+const correct = "2405";
+
+const dots = document.querySelectorAll(".dot");
+const keys = document.querySelectorAll(".key");
+
+const wrong = document.getElementById("wrong");
+const lockBox = document.getElementById("lockBox");
+
+function updateDots(){
+
+    dots.forEach((dot,index)=>{
+
+        if(index < entered.length){
+
+            dot.classList.add("fill");
+
+        }else{
+
+            dot.classList.remove("fill");
+
+        }
+
+    });
+
+}
+
+function wrongPass(){
+
+    wrong.classList.add("show");
+
+    lockBox.classList.add("shake");
+
+    // vibration
+    if(navigator.vibrate){
+
+        navigator.vibrate([200,100,200]);
+
+    }
+
+    setTimeout(()=>{
+
+        wrong.classList.remove("show");
+
+        lockBox.classList.remove("shake");
+
+    },1200);
+
+}
+
+function openWebsite(){
+
+    // OPEN WEBSITE
+    document.getElementById("lockScreen").style.display = "none";
+
+    document.getElementById("mainPage").style.display = "block";
+
+    // SONG
+    const song = document.getElementById("song");
+
+    song.currentTime = 40;
+
+    song.volume = 1;
+
+    const playPromise = song.play();
+
+    if(playPromise !== undefined){
+
+        playPromise.catch(()=>{});
+
+    }
+
+}
+
+keys.forEach((key)=>{
+
+    key.addEventListener("click",()=>{
+
+        const value = key.textContent.trim();
+
+        // BACKSPACE
+        if(value === "⌫"){
+
+            entered = entered.slice(0,-1);
+
+            updateDots();
+
+            return;
+
+        }
+
+        // HEART BUTTON IGNORE
+        if(value === "❤️"){
+
+            return;
+
+        }
+
+        // ONLY NUMBERS
+        if(!isNaN(value) && entered.length < 4){
+
+            entered += value;
+
+            updateDots();
+
+        }
+
+        // CHECK PASSWORD
+        if(entered.length === 4){
+
+            setTimeout(()=>{
+
+                if(entered === correct){
+
+                    openWebsite();
+
+                }else{
+
+                    wrongPass();
+
+                    entered = "";
+
+                    updateDots();
+
+                }
+
+            },200);
+
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
